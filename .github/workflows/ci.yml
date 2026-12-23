@@ -67,5 +67,6 @@ jobs:
       - name: Try the program on a real desktop
         run: cargo test -p noodle --release --locked -- --nocapture
       - name: Install, end, hang, update and uninstall it
+        timeout-minutes: 8
         shell: pwsh
         run: src-tauri/tests/installed.ps1 (Get-Item target/release/bundle/nsis/*-setup.exe)

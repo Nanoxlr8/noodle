@@ -23,6 +23,14 @@ function Wait-For([string]$what, [int]$seconds, [scriptblock]$check) {
   Write-Host "$what`: $([int]$watch.Elapsed.TotalMilliseconds) ms"
 }
 
+# `Start-Process -Wait` also waits for the Noodle that the installer starts, which is for ever. Returns the exit code.
+function Invoke-Program([string]$file, [string]$argument) {
+  $process = Start-Process $file -ArgumentList $argument -PassThru
+  $null = $process.Handle # Without this the exit code is lost.
+  if (!$process.WaitForExit(120000)) { throw "$file $argument`: still running after 120 s" }
+  $process.ExitCode
+}
+
 function Get-Noodle { Get-Process noodle -ErrorAction Ignore }
 
 function Test-Answer {
@@ -55,7 +63,7 @@ function Send-Shot([string]$name) {
 }
 
 try {
-  Start-Process $Setup -ArgumentList '/S' -Wait
+  Assert ((Invoke-Program $Setup '/S') -eq 0) 'the installer succeeds'
   foreach ($file in 'noodle.exe', 'uninstall.exe', 'hooks\noodle_hook.js') {
     Assert (Test-Path (Join-Path $folder $file)) "$file is installed"
   }
@@ -95,12 +103,12 @@ try {
 
   # An update closes Noodle, replaces it and starts it again.
   $third = (Get-Noodle).Id
-  Start-Process $Setup -ArgumentList '/S' -Wait
+  Assert ((Invoke-Program $Setup '/S') -eq 0) 'the installer succeeds'
   Wait-For 'it is back after an update' 30 { Test-Answer }
   Assert ((Get-Noodle).Id -ne $third) 'the update started the new program'
 
   # Closed on purpose.
-  Assert ((Start-Process $exe -ArgumentList '--close' -Wait -PassThru).ExitCode -eq 1) 'it closes when asked'
+  Assert ((Invoke-Program $exe '--close') -eq 1) 'it closes when asked'
   Invoke-Check
   Start-Sleep 5
   Assert (!(Get-Noodle)) 'it stays away after it was closed on purpose'
@@ -108,8 +116,9 @@ try {
   # Uninstalled while it runs.
   Start-Process $exe -ArgumentList '--quiet', 'sign-in'
   Wait-For 'it runs again' 30 { Test-Answer }
-  Start-Process (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -Wait
-  Wait-For 'the program is removed' 30 { !(Test-Path $exe) }
+  # The uninstaller goes on in a copy of itself.
+  $null = Invoke-Program (Join-Path $folder 'uninstall.exe') '/S'
+  Wait-For 'the folder is removed' 60 { !(Test-Path $folder) }
   Assert (!(Get-Noodle)) 'nothing runs after uninstalling'
   Assert (!(Get-ScheduledTask $task -ErrorAction Ignore)) 'the task is removed'
   Assert ($null -eq (Get-ItemProperty $run).Noodle) 'the start entry is removed'
