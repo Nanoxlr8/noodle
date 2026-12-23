@@ -202,7 +202,7 @@ fn noodle_on_a_real_desktop() {
     // The card appears in its corner and leaves the active window alone.
     let active = foreground();
     show();
-    let window = wait_for("the first card", 45, || card(id));
+    let window = wait_for("the first card", 70, || card(id));
     let mut work = RECT::default();
     // SAFETY: this action writes one RECT to the pointer.
     let screen = unsafe {

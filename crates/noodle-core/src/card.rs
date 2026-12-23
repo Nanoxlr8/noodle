@@ -6,11 +6,9 @@ use crate::settings::Corner;
 use crate::time::SECOND;
 use serde::Serialize;
 
-/// Time for the first card to load and draw. Nothing is on screen while it loads, and WebView2 can
-/// take several seconds to start on a busy computer.
-const OPEN_MS: u64 = 10 * SECOND;
-/// Time for the one replacement card.
-const REOPEN_MS: u64 = 20 * SECOND;
+/// Time to load and draw. Nothing is on screen meanwhile, and the first start of WebView2 can take
+/// longer than ten seconds on a busy computer; starting over would only take longer still.
+const OPEN_MS: u64 = 30 * SECOND;
 /// The page reports every second; silence this long means it crashed or hangs.
 const SILENT_MS: u64 = 5 * SECOND;
 
@@ -64,7 +62,7 @@ impl Card {
 
     /// The card that takes over from this one, or `None` if this one was already a replacement.
     pub fn replacement(&self, token: u64, at: u64) -> Option<Card> {
-        (!self.replaced).then_some(Card { token, size: self.size, page: Page::Loading { until: at + REOPEN_MS }, replaced: true })
+        (!self.replaced).then_some(Card { token, size: self.size, page: Page::Loading { until: at + OPEN_MS }, replaced: true })
     }
 
     /// The page has drawn its first frame. Returns true the first time.
@@ -138,11 +136,11 @@ mod tests {
     #[test]
     fn a_page_that_never_draws_is_replaced_once() {
         let mut card = Card::open(1, NUDGE, 0);
-        card.heard(9_000);
+        card.heard(OPEN_MS - SECOND);
         assert_eq!(card.health(OPEN_MS - 1), Health::Fine);
         assert_eq!(card.health(OPEN_MS), Health::Lost);
         let second = card.replacement(2, OPEN_MS).unwrap();
-        assert_eq!(second.health(OPEN_MS + REOPEN_MS), Health::Lost);
+        assert_eq!(second.health(2 * OPEN_MS), Health::Lost);
         assert!(second.replacement(3, 0).is_none());
     }
 

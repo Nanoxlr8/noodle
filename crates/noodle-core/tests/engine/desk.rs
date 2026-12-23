@@ -63,7 +63,7 @@ fn a_page_that_never_draws_is_never_shown_and_does_not_block_the_next_break() {
     let mut desk = desk();
     desk.page = Page::Blank;
     desk.with(|e, now, w| e.api(ApiCall::Show, now, w));
-    for _ in 0..60 {
+    for _ in 0..70 {
         desk.run(SECOND);
         assert!(desk.windows.iter().all(|w| !w.visible));
     }

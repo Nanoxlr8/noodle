@@ -89,9 +89,12 @@ pub fn start(app: &AppHandle, folder: PathBuf) -> std::io::Result<Host> {
     let old = autostart::find_version_1();
     let data = data::load(&machine.store, old.as_ref().map(|old| old.folder.as_path()));
     let first_run = data.first_run;
-    if let Some(old) = old.filter(|_| first_run) {
-        // Version 1 started with Windows; from now on this version does instead.
-        old.remove();
+    if first_run {
+        // Version 1 must not start next to this one. A reminder that is not running reminds nobody, so
+        // Noodle starts with Windows from the beginning; Settings opens now and has the switch.
+        if let Some(old) = old {
+            old.remove();
+        }
         autostart::set(true);
     }
 
@@ -224,6 +227,7 @@ impl Worker {
                 self.card = Some(CardWindow::open(&self.app, &self.host, token, size, theme));
             }
             Effect::RevealCard { token, size } => {
+                log::write(format_args!("card {token} shows"));
                 let corner = self.engine.settings().corner;
                 if let Some(card) = self.card_with(token) {
                     card.reveal(size, corner);

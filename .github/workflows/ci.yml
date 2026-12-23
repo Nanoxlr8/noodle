@@ -65,16 +65,7 @@ jobs:
           path: target/release/bundle/nsis/*-setup.exe
           if-no-files-found: error
       - name: Try the program on a real desktop
-        run: cargo test -p noodle --release --locked --test smoke -- --nocapture
-      - name: Install and uninstall
+        run: cargo test -p noodle --release --locked -- --nocapture
+      - name: Install, end, hang, update and uninstall it
         shell: pwsh
-        run: |
-          $setup = Get-Item target/release/bundle/nsis/*-setup.exe
-          Start-Process $setup -ArgumentList '/S' -Wait
-          $folder = Join-Path $env:LOCALAPPDATA 'Noodle'
-          foreach ($file in 'noodle.exe', 'uninstall.exe', 'hooks\noodle_hook.js') {
-            if (!(Test-Path (Join-Path $folder $file))) { throw "$file was not installed" }
-          }
-          Start-Process (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -Wait
-          foreach ($wait in 1..30) { if (!(Test-Path (Join-Path $folder 'noodle.exe'))) { break }; Start-Sleep 1 }
-          if (Test-Path (Join-Path $folder 'noodle.exe')) { throw 'noodle.exe is still there after uninstalling' }
+        run: src-tauri/tests/installed.ps1 (Get-Item target/release/bundle/nsis/*-setup.exe)

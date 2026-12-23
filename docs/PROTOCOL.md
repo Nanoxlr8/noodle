@@ -13,7 +13,7 @@ Everything in `ui/` is packed into the program, so tests and tools live in `test
 
 ## Rules for pages
 
-- **Report the first frame.** The window stays invisible until the page calls `card_painted`. `connectCard` does it after the first `draw` has reached the screen. If that takes more than 10 s, or `draw` throws, the host replaces the window once, then gives up quietly.
+- **Report the first frame.** The window stays invisible until the page calls `card_painted`. `connectCard` does it after the first `draw` has reached the screen. If that takes more than 30 s, or `draw` throws, the host replaces the window once, then gives up quietly.
 - **Stay alive.** The card reports every second (`card_beat`, also done by `connectCard`). After 5 s of silence the host replaces it and the exercise goes on where it was.
 - **Never end a step.** When the countdown reaches zero, wait: the next snapshot comes from the host.
 - **Draw the snapshot, not the difference.** Each one is complete and replaces the one before. A higher `rev` is newer.
