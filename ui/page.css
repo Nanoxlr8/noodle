@@ -1,0 +1,16 @@
+:root { --bg: #FFFDFA; --ink: #241B16; --quiet: #77695F; --chip: #F4EDE4; color-scheme: light; }
+[data-theme=dark] { --bg: #211C1A; --ink: #F7EFE7; --quiet: #AD9F94; --chip: #322A26; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font: 14px "Segoe UI Variable Text", "Segoe UI", sans-serif; user-select: none; }
+button { height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: var(--chip); color: inherit; font: inherit; font-weight: 600; }
+label { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.card { height: 100vh; padding: 10px 16px 12px; display: flex; flex-direction: column; overflow: hidden; }
+.card h1 { margin: 0; font-size: 20px; }
+.card p { margin: 2px 0 0; font-size: 12.5px; color: var(--quiet); }
+.card header, .card footer { display: flex; justify-content: space-between; align-items: center; }
+.card header { color: var(--quiet); height: 0; }
+.card header:has(small:not(:empty)) { height: 34px; }
+.card #stop { margin-inline-start: auto; width: 34px; padding: 0; background: none; z-index: 1; }
+.card footer { margin-top: auto; }
+.card nav { display: flex; gap: 8px; }
+.card output { font-size: 20px; font-weight: 700; }

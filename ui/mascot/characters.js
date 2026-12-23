@@ -57,6 +57,6 @@ export const CHARACTERS = {
 
 // Quiet stage colour behind the mascot, one per body area.
 export const STAGE = {
-  light: { neck: '#FBE6CC', shoulders: '#F8E0DA', chest: '#E1EAF5', back: '#E9E1F5', eyes: '#DCEFEA', walk: '#F8EDC6', body: '#F6ECDF' },
-  dark: { neck: '#4B3A2B', shoulders: '#4C3432', chest: '#2F3D50', back: '#3B3450', eyes: '#2B4542', walk: '#474026', body: '#3D332C' }
+  light: { neck: '#FBE6CC', shoulders: '#F8E0DA', chest: '#E1EAF5', wrists: '#E1EAF5', back: '#E9E1F5', eyes: '#DCEFEA', walk: '#F8EDC6', body: '#F6ECDF' },
+  dark: { neck: '#4B3A2B', shoulders: '#4C3432', chest: '#2F3D50', wrists: '#2F3D50', back: '#3B3450', eyes: '#2B4542', walk: '#474026', body: '#3D332C' }
 };

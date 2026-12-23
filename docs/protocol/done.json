@@ -1,0 +1,61 @@
+{
+  "corner": "bottomRight",
+  "exercises": 5,
+  "kind": "stretch",
+  "look": {
+    "dir": "ltr",
+    "lang": "en",
+    "mascot": "toni",
+    "theme": "light"
+  },
+  "now": 1981100,
+  "rev": 12,
+  "seconds": 178,
+  "sessionId": 2,
+  "size": {
+    "height": 216,
+    "width": 408
+  },
+  "sound": true,
+  "state": "done",
+  "stepId": 6,
+  "steps": [
+    {
+      "area": "neck",
+      "id": "neck_side",
+      "mark": "done",
+      "seconds": 47,
+      "title": "Neck side stretch"
+    },
+    {
+      "area": "shoulders",
+      "id": "shoulder_rolls",
+      "mark": "done",
+      "seconds": 26,
+      "title": "Shoulder rolls"
+    },
+    {
+      "area": "back",
+      "id": "thoracic",
+      "mark": "done",
+      "seconds": 48,
+      "title": "Upper back arch"
+    },
+    {
+      "area": "wrists",
+      "id": "wrist",
+      "mark": "done",
+      "seconds": 35,
+      "title": "Wrist stretch"
+    },
+    {
+      "area": "eyes",
+      "id": "eyes",
+      "mark": "done",
+      "seconds": 21,
+      "title": "Rest your eyes"
+    }
+  ],
+  "streak": 1,
+  "today": 1
+}

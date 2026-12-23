@@ -1,0 +1,124 @@
+{
+  "exercises": [
+    {
+      "area": "neck",
+      "id": "neck_side",
+      "on": true,
+      "seconds": 47,
+      "title": "Neck side stretch"
+    },
+    {
+      "area": "shoulders",
+      "id": "shoulder_rolls",
+      "on": true,
+      "seconds": 26,
+      "title": "Shoulder rolls"
+    },
+    {
+      "area": "back",
+      "id": "thoracic",
+      "on": true,
+      "seconds": 48,
+      "title": "Upper back arch"
+    },
+    {
+      "area": "wrists",
+      "id": "wrist",
+      "on": true,
+      "seconds": 35,
+      "title": "Wrist stretch"
+    },
+    {
+      "area": "eyes",
+      "id": "eyes",
+      "on": true,
+      "seconds": 21,
+      "title": "Rest your eyes"
+    },
+    {
+      "area": "neck",
+      "id": "chin_tuck",
+      "on": true,
+      "seconds": 45,
+      "title": "Chin tuck"
+    },
+    {
+      "area": "back",
+      "id": "seated_twist",
+      "on": true,
+      "seconds": 36,
+      "title": "Seated twist"
+    },
+    {
+      "area": "neck",
+      "id": "upper_trap",
+      "on": true,
+      "seconds": 46,
+      "title": "Neck stretch with hand"
+    },
+    {
+      "area": "chest",
+      "id": "doorway",
+      "on": false,
+      "seconds": 40,
+      "title": "Doorway stretch"
+    },
+    {
+      "area": "walk",
+      "id": "walk",
+      "on": true,
+      "seconds": 120,
+      "title": "Walkaround"
+    }
+  ],
+  "firstRun": false,
+  "look": {
+    "dir": "ltr",
+    "lang": "en",
+    "mascot": "toni",
+    "theme": "light"
+  },
+  "notices": [],
+  "rev": 13,
+  "settings": {
+    "api": {
+      "cooldownMin": 25,
+      "port": 47321,
+      "startDelaySec": 20
+    },
+    "corner": "bottomRight",
+    "exercises": {},
+    "idleResetMin": 5,
+    "intervalMin": 30,
+    "language": "system",
+    "mascot": "toni",
+    "reminders": true,
+    "routineMin": 3,
+    "smartPause": true,
+    "snoozeMin": 10,
+    "sound": true,
+    "theme": "system",
+    "version": 2,
+    "walkEvery": 4,
+    "workHours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "enabled": false,
+      "end": "18:00",
+      "start": "09:00"
+    }
+  },
+  "startWithWindows": false,
+  "status": {
+    "minutes": 30,
+    "state": "counting"
+  },
+  "version": "2.0.0"
+}

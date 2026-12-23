@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Engine and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the browser for the mascot tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p noodle-core --all-targets --locked -- -D warnings
+      - run: cargo test -p noodle-core --locked
+      - run: npm test
+      - name: Draw every pose
+        run: npm run sheets -- sheets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mascot-sheets
+          path: sheets/
+
+  windows:
+    name: Windows program and installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: windows-${{ hashFiles('Cargo.lock') }}
+      - run: npm ci
+      - run: cargo test -p noodle-core --locked
+      - run: cargo clippy -p noodle --all-targets --locked -- -D warnings
+      - name: Build the installer
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noodle-setup
+          path: target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+      - name: Try the program on a real desktop
+        run: cargo test -p noodle --release --locked --test smoke -- --nocapture
+      - name: Install and uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-Item target/release/bundle/nsis/*-setup.exe
+          Start-Process $setup -ArgumentList '/S' -Wait
+          $folder = Join-Path $env:LOCALAPPDATA 'Noodle'
+          foreach ($file in 'noodle.exe', 'uninstall.exe', 'hooks\noodle_hook.js') {
+            if (!(Test-Path (Join-Path $folder $file))) { throw "$file was not installed" }
+          }
+          Start-Process (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -Wait
+          foreach ($wait in 1..30) { if (!(Test-Path (Join-Path $folder 'noodle.exe'))) { break }; Start-Sleep 1 }
+          if (Test-Path (Join-Path $folder 'noodle.exe')) { throw 'noodle.exe is still there after uninstalling' }

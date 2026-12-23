@@ -1,10 +1,10 @@
 {
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [ { "type": "command", "command": "node \"<path-to-noodle>/hooks/noodle_hook.js\" start" } ] }
+      { "hooks": [{ "type": "command", "command": "node \"C:/Users/<you>/AppData/Local/Noodle/hooks/noodle_hook.js\" start" }] }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"<path-to-noodle>/hooks/noodle_hook.js\" stop" } ] }
+      { "hooks": [{ "type": "command", "command": "node \"C:/Users/<you>/AppData/Local/Noodle/hooks/noodle_hook.js\" stop" }] }
     ]
   }
 }

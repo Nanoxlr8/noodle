@@ -1,18 +1,5 @@
-# Local Electron state, dependencies, and personal configuration
 node_modules/
-config.json
-screenshots/
-.env
-.env.*
-dist/
-out/
-build/
+target/
+src-tauri/gen/
 *.log
-.test-profile/
-.preview-profile/
-.test-cli-profile/
-.preview-cli-profile/
-.motion-check-result.json
-.motion-profile/
-tests/motion/*
-!tests/motion/contact.png
+sheets/
