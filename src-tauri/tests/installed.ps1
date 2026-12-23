@@ -11,7 +11,7 @@ $api = 'http://127.0.0.1:47321'
 $task = 'Noodle keep-alive'
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 
-Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
 Add-Type -Namespace Win -Name Process -MemberDefinition '[DllImport("ntdll.dll")] public static extern int NtSuspendProcess(IntPtr process);'
 
 function Wait-For([string]$what, [int]$seconds, [scriptblock]$check) {
@@ -48,6 +48,23 @@ function Assert([bool]$holds, [string]$what) {
   Write-Host "ok: $what"
 }
 
+# Presses a button of one of Noodle's pages by its name, like a screen reader does.
+function Invoke-Button([string]$name) {
+  $element = [System.Windows.Automation.AutomationElement]
+  $is = { param($property, $value) New-Object System.Windows.Automation.PropertyCondition $property, $value }
+  $button = New-Object System.Windows.Automation.AndCondition @(
+    (& $is $element::NameProperty $name),
+    (& $is $element::ControlTypeProperty ([System.Windows.Automation.ControlType]::Button)))
+  $script:found = $null
+  Wait-For "the button $name" 20 {
+    foreach ($window in $element::RootElement.FindAll('Children', (& $is $element::NameProperty 'Noodle'))) {
+      $script:found = $window.FindFirst('Descendants', $button)
+      if ($script:found) { return $true }
+    }
+  }
+  $script:found.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+}
+
 # Prints the screen as numbered base64 lines, because the log is easier to reach than an artifact.
 function Send-Shot([string]$name) {
   $area = [System.Windows.Forms.SystemInformation]::VirtualScreen
@@ -78,10 +95,10 @@ try {
   Invoke-RestMethod "$api/show" -Method Post | Out-Null
   Start-Sleep 5
   Send-Shot 'nudge'
-  Invoke-RestMethod "$api/start" -Method Post | Out-Null
-  Start-Sleep 5
+  Invoke-Button 'Start'
+  Wait-For 'the exercise runs' 10 { (Invoke-RestMethod "$api/status").state -eq 'running' }
+  Start-Sleep 3
   Send-Shot 'exercise'
-  Invoke-RestMethod "$api/stop" -Method Post | Out-Null
 
   # A healthy Noodle is left alone.
   $first = (Get-Noodle).Id
