@@ -56,9 +56,8 @@ test('a break from the question to the end', async () => {
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   assert.equal(await text('cue'), 'Sit tall');
   await page.setViewportSize({ width: 408, height: 216 });
-  await wait(100);
-  assert.equal(await page.locator('#cue').getAttribute('class'), '', 'the text grows with the window');
-  await wait(3800);
+  await page.locator('#cue[class=""]').waitFor(); // The text grows with the window.
+  await wait(3900);
   assert.equal(await text('cue'), 'Hold, right side');
   assert.equal(await text('left'), '20', 'the countdown waits until the pose is reached');
   await wait(1600 + 5000);
