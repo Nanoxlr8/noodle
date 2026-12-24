@@ -29,10 +29,10 @@ function round(name, label, onclick, extra) {
 
 /* ---------- reminder ---------- */
 
-function showSnoozeOptions(open) {
-  $('ask-actions').hidden = open;
-  $('snooze-options').hidden = !open;
-  appear($(open ? 'snooze-options' : 'ask-actions'), 3);
+function showSnoozeOptions() {
+  $('ask-actions').hidden = true;
+  $('snooze-options').hidden = false;
+  appear($('snooze-options'), 3);
 }
 
 function drawNudge() {
@@ -43,7 +43,7 @@ function drawNudge() {
     el('button', { class: 'button primary', text: words.start, onclick: click('start') }),
     el('div', { class: 'split' },
       el('button', { class: 'button', text: words.snooze(snoozeMin), onclick: click('snooze', { minutes: snoozeMin }) }),
-      el('button', { class: 'button', 'aria-label': words.snoozeMore, title: words.snoozeMore, onclick: () => showSnoozeOptions(true) }, icon('more')))
+      el('button', { class: 'button', 'aria-label': words.snoozeMore, title: words.snoozeMore, onclick: showSnoozeOptions }, icon('more')))
   );
   $('snooze-options').setAttribute('aria-label', words.snoozeFor);
   $('snooze-options').replaceChildren(...snoozeOptions.map(minutes =>

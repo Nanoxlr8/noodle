@@ -90,12 +90,10 @@ pub fn start(app: &AppHandle, folder: PathBuf) -> std::io::Result<Host> {
     let data = data::load(&machine.store, old.as_ref().map(|old| old.folder.as_path()));
     let first_run = data.first_run;
     if first_run {
-        // Version 1 must not start next to this one. A reminder that is not running reminds nobody, so
-        // Noodle starts with Windows from the beginning; Settings opens now and has the switch.
+        // Version 1 must not start next to this one.
         if let Some(old) = old {
             old.remove();
         }
-        autostart::set(true);
     }
 
     let engine = Engine::new(data, machine.now(), &machine);
@@ -337,6 +335,7 @@ impl Worker {
         if self.theme() != before {
             settings_window::set_theme(&self.app, self.theme());
         }
+        self.place_card();
         Ok(())
     }
 

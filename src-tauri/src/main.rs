@@ -28,6 +28,7 @@ fn main() {
         Some(keepalive::CHECK) => return keepalive::check(&data),
         // For the installer, which learns from the exit code whether Noodle was running.
         Some("--close") => std::process::exit(instance::close(&data).into()),
+        Some("--installed") => return keepalive::installed(&data),
         Some("--remove-task") => return keepalive::set(false),
         _ => {}
     }

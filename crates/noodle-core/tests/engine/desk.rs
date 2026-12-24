@@ -226,6 +226,20 @@ fn snoozing_and_pausing() {
 }
 
 #[test]
+fn pausing_answers_an_open_reminder_but_does_not_end_exercises() {
+    let mut desk = desk();
+    desk.with(|e, now, w| e.api(ApiCall::Show, now, w));
+    desk.until_card(5 * SECOND);
+    desk.with(|e, now, w| e.pause(PauseFor::Hour, now, w));
+    assert!(desk.windows.is_empty() && matches!(desk.status(), Status::Paused { .. }));
+
+    desk.with(|e, now, w| e.take_break(now, w));
+    desk.until_card(5 * SECOND);
+    desk.with(|e, now, w| e.pause(PauseFor::UntilTomorrow, now, w));
+    assert_eq!(desk.engine.api_status()["state"], json!("running"));
+}
+
+#[test]
 fn a_pause_survives_a_restart() {
     let mut saved = data();
     saved.state.paused_until = Some(crate::support::clock(desk().start, 20 * MINUTE).unix);

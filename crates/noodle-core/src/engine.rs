@@ -276,6 +276,10 @@ impl Engine {
         };
         self.saved.paused_until = Some(until);
         self.scheduler.restart(now.mono);
+        // An open question has its answer; exercises that already run go on.
+        if self.session.as_ref().is_some_and(|session| session.state() == State::Nudge) {
+            self.leave(now.mono, now);
+        }
         self.save_state();
         self.settle(now, world);
     }

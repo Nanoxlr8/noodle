@@ -39,6 +39,13 @@ pub fn stay_away(data: &Path) {
     }
 }
 
+/// The installer put Noodle on this computer. A reminder that is not running reminds nobody, so it starts with Windows from
+/// the beginning; Settings has the switch.
+pub fn installed(data: &Path) {
+    let _ = fs::remove_file(note(data));
+    let _ = autostart::set(true).join();
+}
+
 /// Noodle runs because someone, or Windows, started it.
 pub fn started(data: &Path) {
     let _ = fs::remove_file(note(data));

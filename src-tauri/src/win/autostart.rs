@@ -6,6 +6,7 @@ use super::keepalive;
 use crate::log;
 use std::env;
 use std::path::PathBuf;
+use std::thread::{self, JoinHandle};
 use windows_registry::CURRENT_USER;
 
 const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -28,8 +29,8 @@ pub fn is_on() -> bool {
     approved.ok().and_then(|value| value.first().copied()).is_none_or(|first| first % 2 == 0)
 }
 
-/// Also switches the task that brings Noodle back when it is gone.
-pub fn set(on: bool) {
+/// Also switches the task that brings Noodle back when it is gone. The thread returned here does that, because it can take a moment.
+pub fn set(on: bool) -> JoinHandle<()> {
     let result = if on {
         let _ = CURRENT_USER.create(APPROVED).and_then(|key| key.remove_value(NAME));
         CURRENT_USER.create(RUN).and_then(|key| key.set_string(NAME, command()))
@@ -41,7 +42,7 @@ pub fn set(on: bool) {
     if let Err(error) = result {
         log::write(format_args!("cannot change \"start with Windows\": {error}"));
     }
-    std::thread::spawn(move || keepalive::set(on));
+    thread::spawn(move || keepalive::set(on))
 }
 
 /// Version 1, found through its own entry: `"...\electron.exe" "C:\folder\noodle"`.

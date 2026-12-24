@@ -5,7 +5,7 @@
     "title": { "en": "Neck side stretch", "ar": "إطالة جانب الرقبة" },
     "help": { "en": "Ear toward shoulder. Let the other arm hang heavy.", "ar": "قرّب أذنك من كتفك، ودع ذراعك الأخرى تتدلى." },
     "how_to": {
-      "en": ["Sit or stand tall and relax both shoulders.", "Tilt your head so your right ear moves toward your right shoulder.", "Keep the left shoulder down and hold for 20 seconds.", "Return to the middle and repeat on the left."],
+      "en": ["Sit tall and relax your shoulders.", "Tilt your right ear toward your right shoulder.", "Keep the left shoulder down for 20 seconds.", "Come back and repeat on the left."],
       "ar": ["اجلس أو قف مستقيمًا وأرخِ كتفيك.", "أمِل رأسك حتى تقترب أذنك اليمنى من كتفك الأيمن.", "أبقِ الكتف الأيسر منخفضًا واثبت 20 ثانية.", "عد إلى الوسط ثم كرّر على اليسار."]
     },
     "phases": [
@@ -39,14 +39,14 @@
     "title": { "en": "Upper back arch", "ar": "تقويس أعلى الظهر" },
     "help": { "en": "Hands behind your head, elbows forward.", "ar": "يداك خلف رأسك ومرفقاك إلى الأمام." },
     "how_to": {
-      "en": ["Sit tall with your upper back against the top of the chair.", "Lace your hands behind your head, elbows pointing forward.", "Gently arch your upper back over the chair, then come back up.", "Repeat 10 slow reps, breathing out as you arch."],
+      "en": ["Sit with your upper back at the top of the chair.", "Lace your hands behind your head.", "Gently arch over the chair, then come back up.", "Do 10, breathing out as you arch."],
       "ar": ["اجلس مستقيمًا وأسند أعلى ظهرك إلى حافة الكرسي.", "شبّك يديك خلف رأسك ومرفقاك إلى الأمام.", "قوّس أعلى ظهرك برفق فوق الكرسي ثم عد.", "كرّر 10 مرات ببطء مع الزفير عند التقويس."]
     },
     "phases": [
       { "pose": "seatStart", "move": 1.2, "hold": 3, "cue": { "en": "Hands behind your head", "ar": "يداك خلف رأسك" } },
       { "reps": 10, "chime": "end", "phases": [
         { "pose": "seatArch", "move": 1.6, "hold": 0.8, "cue": { "en": "Arch back, exhale", "ar": "قوّس ظهرك مع الزفير" } },
-        { "pose": "seatStart", "move": 1.6, "hold": 0.4, "cue": { "en": "Come up, inhale", "ar": "عد مع الشهيق" } }
+        { "pose": "seatStart", "move": 1.6, "hold": 0.4, "cue": { "en": "Come up, inhale", "ar": "ارجع مع الشهيق" } }
       ] }
     ]
   },
@@ -56,7 +56,7 @@
     "title": { "en": "Wrist stretch", "ar": "إطالة الرسغ" },
     "help": { "en": "Arm straight, fingers up. Pull them back gently.", "ar": "ذراعك ممدودة وأصابعك إلى الأعلى، واسحبها نحوك برفق." },
     "how_to": {
-      "en": ["Hold your right arm straight out in front of you.", "Bend the wrist so your fingers point up.", "With the other hand, gently pull the fingers toward you for 15 seconds.", "Shake it out and repeat with the left arm."],
+      "en": ["Stretch your right arm out in front of you.", "Bend the wrist, fingers up.", "With the other hand, gently pull them toward you for 15 seconds.", "Shake it out and repeat on the left."],
       "ar": ["مُدّ ذراعك اليمنى مستقيمة أمامك.", "اثنِ رسغك حتى تشير أصابعك إلى الأعلى.", "اسحب أصابعك نحوك برفق باليد الأخرى 15 ثانية.", "أرخِ يدك ثم كرّر بالذراع اليسرى."]
     },
     "phases": [
@@ -101,7 +101,7 @@
     "title": { "en": "Seated twist", "ar": "لفّ الجذع جالسًا" },
     "help": { "en": "Turn from the ribs and keep your hips facing forward.", "ar": "لُفّ من عند الأضلاع وأبقِ وركيك إلى الأمام." },
     "how_to": {
-      "en": ["Sit tall with both feet flat on the floor.", "Turn to the right and hold the backrest with your right hand.", "Put the left hand on your right knee and hold for 15 seconds.", "Turn slowly to the left and hold for another 15 seconds."],
+      "en": ["Sit tall, both feet on the floor.", "Turn right and hold the backrest with your right hand.", "Left hand on the right knee. Hold for 15 seconds.", "Turn back slowly, then do the left side."],
       "ar": ["اجلس مستقيمًا وقدماك على الأرض.", "لُفّ إلى اليمين وأمسك ظهر الكرسي بيدك اليمنى.", "ضع يدك اليسرى على ركبتك اليمنى واثبت 15 ثانية.", "لُفّ ببطء إلى اليسار واثبت 15 ثانية أخرى."]
     },
     "phases": [
@@ -116,7 +116,7 @@
     "title": { "en": "Neck stretch with hand", "ar": "إطالة الرقبة باليد" },
     "help": { "en": "Let the hand rest on your head. Do not pull.", "ar": "أرح يدك على رأسك دون أن تشدّه." },
     "how_to": {
-      "en": ["Sit tall and let your left arm hang.", "Lay your right hand over the top of your head.", "Let its weight tip your head to the right and hold for 20 seconds.", "Lift your head slowly and repeat on the left."],
+      "en": ["Sit tall, left arm hanging.", "Lay your right hand over your head.", "Let its weight tip your head to the right for 20 seconds.", "Come up slowly and repeat on the left."],
       "ar": ["اجلس مستقيمًا ودع ذراعك اليسرى تتدلى.", "ضع يدك اليمنى فوق رأسك.", "دع وزنها يميل رأسك إلى اليمين واثبت 20 ثانية.", "ارفع رأسك ببطء ثم كرّر على اليسار."]
     },
     "phases": [
@@ -132,7 +132,7 @@
     "title": { "en": "Doorway stretch", "ar": "إطالة الصدر عند الباب" },
     "help": { "en": "Forearms on the frame, lean gently forward.", "ar": "ساعداك على إطار الباب، ومِل برفق إلى الأمام." },
     "how_to": {
-      "en": ["Stand in a doorway with both forearms on the frame, elbows at shoulder height.", "Step one foot forward.", "Lean gently until you feel a stretch across the chest.", "Hold for 30 seconds and breathe slowly."],
+      "en": ["Forearms on the door frame, elbows at shoulder height.", "Step one foot forward.", "Lean gently until you feel a stretch across the chest.", "Hold for 30 seconds and breathe slowly."],
       "ar": ["قف في مدخل الباب وساعداك على الإطار بارتفاع الكتف.", "قدّم إحدى قدميك خطوة.", "مِل برفق حتى تشعر بشد في صدرك.", "اثبت 30 ثانية وتنفس ببطء."]
     },
     "phases": [

@@ -34,7 +34,7 @@ impl TrayView {
             pause_day: pick("Pause until tomorrow", "إيقاف مؤقت حتى الغد"),
             resume: pick("Resume reminders", "استئناف التذكير"),
             settings: pick("Settings…", "الإعدادات…"),
-            quit: pick("Quit Noodle", "إنهاء Noodle"),
+            quit: pick("Quit Noodle", "إنهاء نودل"),
             can_take_break: !matches!(status, Status::Break | Status::Empty),
             can_pause: !matches!(status, Status::Paused { .. } | Status::Off),
             can_resume: matches!(status, Status::Paused { .. }),
@@ -65,7 +65,7 @@ fn describe(status: &Status, lang: Lang) -> String {
         (Status::Snoozed { minutes }, Lang::En) => format!("Snoozed for {minutes} min"),
         (Status::Snoozed { minutes }, Lang::Ar) => format!("تذكير بعد {}", minutes_ar(*minutes)),
         (Status::Counting { minutes }, Lang::En) => format!("Next break in {minutes} min"),
-        (Status::Counting { minutes }, Lang::Ar) => format!("الاستراحة القادمة بعد {}", minutes_ar(*minutes)),
+        (Status::Counting { minutes }, Lang::Ar) => format!("الاستراحة التالية بعد {}", minutes_ar(*minutes)),
     }
 }
 

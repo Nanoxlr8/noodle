@@ -21,7 +21,6 @@ section { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .split .button:last-child { border-start-start-radius: 5px; border-end-start-radius: 5px; padding-inline: 5px 8px; }
 .split .icon { width: 18px; height: 18px; }
 #snooze-options .button { padding: 0 12px; }
-#snooze-options .round { width: 28px; height: 28px; margin-inline-start: auto; }
 
 #place { font-size: 12.5px; line-height: 17px; color: var(--quiet); padding-inline-end: 24px; overflow-wrap: anywhere; }
 #cue { font-size: 26px; line-height: 1.16; font-weight: 700; margin: 3px 0 4px; text-wrap: balance; overflow-wrap: anywhere; }
