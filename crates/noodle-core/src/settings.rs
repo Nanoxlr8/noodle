@@ -1,7 +1,7 @@
 //! User settings: `settings.json`. Reading is forgiving (a bad value falls back to its default and
 //! is reported), changing is strict (a bad value is refused).
 
-use crate::exercise::Exercise;
+use crate::exercise::{Exercise, Library};
 use crate::text::Lang;
 use crate::time::parse_hhmm;
 use chrono::{Datelike, Duration, NaiveDateTime, NaiveTime};
@@ -96,6 +96,8 @@ pub struct Settings {
     pub work_hours: WorkHours,
     /// Exercises the user switched on or off. Others follow their own default.
     pub exercises: BTreeMap<String, bool>,
+    /// Exercise ids in the user's order. Others follow in the order of the file.
+    pub exercise_order: Vec<String>,
     pub api: ApiSettings,
 }
 
@@ -117,6 +119,7 @@ impl Default for Settings {
             smart_pause: true,
             work_hours: WorkHours { enabled: false, start: "09:00".into(), end: "18:00".into(), days: (0..7).collect() },
             exercises: BTreeMap::new(),
+            exercise_order: Vec::new(),
             api: ApiSettings { port: DEFAULT_PORT, start_delay_sec: 20, cooldown_min: 25 },
         }
     }
@@ -186,6 +189,14 @@ impl Settings {
 
     pub fn is_on(&self, exercise: &Exercise) -> bool {
         self.exercises.get(&exercise.id).copied().unwrap_or(!exercise.optional)
+    }
+
+    /// All exercises in the order the user gave them.
+    pub fn in_order<'a>(&self, library: &'a Library) -> Vec<&'a Exercise> {
+        let place = |e: &&Exercise| self.exercise_order.iter().position(|id| *id == e.id).unwrap_or(usize::MAX);
+        let mut exercises: Vec<&Exercise> = library.exercises.iter().collect();
+        exercises.sort_by_key(place);
+        exercises
     }
 
     pub fn lang(&self, system: Lang) -> Lang {

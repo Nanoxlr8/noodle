@@ -9,7 +9,7 @@ Noodle's host (Rust) decides everything: when a break is due, which exercise run
 | `card.html` | 408 x 104 (reminder) or 408 x 216 (exercise, done), no frame, never focused | Created for a break, destroyed after it |
 | `settings.html` | 780 x 640, resizable, at least 560 x 480 | Created when opened, gone when closed |
 
-Everything in `ui/` is packed into the program, so tests and tools live in `tests/`.
+Everything in `ui/` is packed into the program, so tests and tools live in `tests/`. There, `tests/server.mjs` serves the pages with the program's security policy, and `?mock` after a page puts the pretend host `tests/ui/mock.js` in front of it.
 
 ## Rules for pages
 
@@ -105,7 +105,7 @@ Event `settings`, and the answer to `settings_get`. A new one arrives after ever
 | `settings` | All settings, see below |
 | `startWithWindows` | Read from Windows each time, so it is always true to life |
 | `firstRun` | True until Settings has been closed once. A good place for a welcome |
-| `exercises[]` | `id`, `title`, `area`, `seconds`, `on` |
+| `exercises[]` | `id`, `title`, `area`, `pose` (to picture it with), `seconds`, `on`, in the user's order |
 | `status` | What Noodle is doing, see below |
 | `notices[]` | Things the user should know, see below |
 
@@ -133,6 +133,7 @@ Event `settings`, and the answer to `settings_get`. A new one arrives after ever
 | `sound`, `smartPause` | `true` | `smartPause` waits during full screen, presentations and calls |
 | `workHours` | off, `09:00` to `18:00`, all days | `enabled`, `start`, `end`, `days` (0 is Sunday). The end may be after midnight |
 | `exercises` | `{}` | `{ id: true or false }`. Others follow their own default |
+| `exerciseOrder` | `[]` | Exercise ids in the order you want them. Others follow in the order of the file |
 | `api` | 47321, 20, 25 | `port` 1024 to 65535, `startDelaySec` 0 to 3600, `cooldownMin` 0 to 1440 |
 
 ### Status

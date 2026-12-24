@@ -1,10 +1,9 @@
 // Draws the contact sheets: every pose of a character, and key frames of the movements between poses.
-// Run: node tests/mascot/contact-sheet.mjs [folder] [scale]. Without arguments it refreshes docs/images.
+// Run: node tests/mascot/contact-sheet.mjs [folder] [scale]
 import { mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { openPage } from './server.mjs';
+import { openPage } from '../server.mjs';
 
-const folder = process.argv[2] ?? fileURLToPath(new URL('../../docs/images', import.meta.url)), scale = Number(process.argv[3] ?? 1);
+const folder = process.argv[2] ?? 'sheets', scale = Number(process.argv[3] ?? 1);
 mkdirSync(folder, { recursive: true });
 
 const AREAS = { neck: 'neck', trap: 'neck', tuck: 'neck', roll: 'shoulders', door: 'chest', wrist: 'wrists', seat: 'back', twist: 'back', look: 'eyes', walk: 'walk' };

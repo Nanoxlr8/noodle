@@ -2,13 +2,15 @@
 
 **A friendly stretch-break companion for the Windows tray.** After half an hour at the screen, a small card appears in the corner and Toni the Rigatoni (or Sammy the Spaghetti) asks if you want a break. Say yes and he shows you what to do, with a countdown for every hold and a count for every repetition.
 
-![Toni in every pose](docs/images/mascot-toni-light.jpg)
+![A break from the question to the end](docs/images/break.webp)
 
 - **Nothing starts by itself.** The card asks first. Start, snooze, or ignore it and it leaves.
 - **Stays out of the way.** It never takes the keyboard, sits in a corner of the screen you are using, and waits while a full-screen app, a presentation or a call is running.
 - **Light.** Between breaks it is a tray icon and a timer. The browser engine that draws the card runs only while a window is open.
 - **Private.** No account, no telemetry, nothing loaded from the internet.
 - **English and Arabic**, light and dark.
+
+![The card in English and Arabic, light and dark](docs/images/cards.webp)
 
 ## Install
 
@@ -22,7 +24,17 @@ Noodle starts with Windows; you can switch that off in Settings. While it is on,
 
 Click the tray icon for the menu: what Noodle is waiting for, **Take a break now**, pause for an hour or until tomorrow, and **Settings**. Starting Noodle a second time also opens Settings.
 
-In Settings you choose the time between breaks, the length of a routine, how often a break is a walk, which exercises you want, work hours, language, theme, mascot, corner and sound.
+![Settings: schedule, exercises, history and characters](docs/images/settings.webp)
+
+In Settings you choose:
+
+- **Schedule:** the time between breaks, work hours, what counts as being away, and whether Noodle waits for calls and full-screen apps.
+- **Exercises:** the length of a break, how often it is a walk, which exercises you want and in which order. Breaks take turns through the list, so they differ.
+- **Look and sound:** language, theme, the corner of the screen and the chimes.
+- **Characters:** Toni or Sammy, with all their moves.
+- **History:** the last seven days and your streak.
+
+During an exercise the big text says what to do now, and the ring counts the seconds or repetitions. A soft chime tells you when to change sides, so you can look away from the screen. **?** shows the instructions, and you can pause, go back or skip at any time. Locking the computer pauses the break.
 
 Your files are in `%APPDATA%\noodle`:
 
@@ -67,6 +79,7 @@ Noodle can offer a stretch while Claude Code is working. Merge the `hooks` block
 npm ci
 cargo test -p noodle-core      # the engine
 npm test                       # mascot and pages (needs: npx playwright install chromium)
+npm run screenshots            # the pictures in this file (needs ffmpeg)
 npm run build                  # the installer, on Windows
 cargo test -p noodle --release --test smoke -- --nocapture   # drives the real program, on Windows
 ```

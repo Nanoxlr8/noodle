@@ -1,7 +1,7 @@
 // Checks the player in a real browser: how often it draws, and that it stops when it should. Run: node --test "tests/**/*.test.mjs"
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { openPage } from './server.mjs';
+import { openPage } from '../server.mjs';
 
 let view;
 before(async () => {

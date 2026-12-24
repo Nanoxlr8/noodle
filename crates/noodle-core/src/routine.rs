@@ -5,12 +5,12 @@ use crate::settings::Settings;
 use std::collections::BTreeMap;
 
 /// A stretch routine of about the chosen length. The exercises that have rested longest go first, so
-/// the routine changes from break to break; they are then done in the order of the file.
+/// the routine changes from break to break; they are then done in the user's order.
 pub fn stretch(library: &Library, settings: &Settings, last_used: &BTreeMap<String, u64>) -> Vec<Exercise> {
     let target = u64::from(settings.routine_min) * 60_000;
     let most = target + target / 10;
     let mut pool: Vec<(usize, &Exercise)> =
-        library.exercises.iter().enumerate().filter(|(_, e)| !e.is_walk() && settings.is_on(e)).collect();
+        settings.in_order(library).into_iter().enumerate().filter(|(_, e)| !e.is_walk() && settings.is_on(e)).collect();
     pool.sort_by_key(|(index, e)| (last_used.get(&e.id).copied().unwrap_or(0), *index));
     let mut total = 0;
     let mut chosen = Vec::new();
@@ -68,6 +68,15 @@ mod tests {
             }
         }
         assert_eq!(seen.len(), 8, "{seen:?}");
+    }
+
+    #[test]
+    fn a_routine_follows_the_users_order() {
+        let library = Library::bundled();
+        let mut settings = minutes(3);
+        settings.exercise_order = vec!["eyes".into(), "gone".into(), "wrist".into()];
+        let routine = stretch(&library, &settings, &BTreeMap::new());
+        assert_eq!(ids(&routine)[..3], ["eyes", "wrist", "neck_side"]);
     }
 
     #[test]

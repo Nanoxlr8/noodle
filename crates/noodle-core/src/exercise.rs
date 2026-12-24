@@ -109,6 +109,12 @@ impl Exercise {
         self.phases.iter().map(|p| u64::from(p.move_ms) + u64::from(p.hold_ms)).sum()
     }
 
+    /// The pose with the most time in it: the picture of the exercise in a list.
+    pub fn main_pose(&self) -> &str {
+        let time_in = |pose: &str| self.phases.iter().filter(|p| p.pose == pose).map(|p| p.hold_ms).sum::<u32>();
+        self.phases.iter().max_by_key(|p| time_in(&p.pose)).map_or("idle", |p| &p.pose)
+    }
+
     pub fn is_walk(&self) -> bool {
         self.area == Area::Walk
     }

@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install the browser for the mascot tests
+      - name: Install the browser for the page tests
         run: |
           npm ci
           npx playwright install --with-deps chromium
@@ -32,7 +32,7 @@ jobs:
       - run: cargo test -p noodle-core --locked
       - run: npm test
       - name: Draw every pose
-        run: npm run sheets -- sheets
+        run: npm run sheets
       - uses: actions/upload-artifact@v4
         with:
           name: mascot-sheets

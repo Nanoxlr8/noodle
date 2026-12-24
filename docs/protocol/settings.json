@@ -4,6 +4,7 @@
       "area": "neck",
       "id": "neck_side",
       "on": true,
+      "pose": "neckLeft",
       "seconds": 47,
       "title": "Neck side stretch"
     },
@@ -11,6 +12,7 @@
       "area": "shoulders",
       "id": "shoulder_rolls",
       "on": true,
+      "pose": "rollForward",
       "seconds": 26,
       "title": "Shoulder rolls"
     },
@@ -18,6 +20,7 @@
       "area": "back",
       "id": "thoracic",
       "on": true,
+      "pose": "seatArch",
       "seconds": 48,
       "title": "Upper back arch"
     },
@@ -25,6 +28,7 @@
       "area": "wrists",
       "id": "wrist",
       "on": true,
+      "pose": "wristLeft",
       "seconds": 35,
       "title": "Wrist stretch"
     },
@@ -32,6 +36,7 @@
       "area": "eyes",
       "id": "eyes",
       "on": true,
+      "pose": "lookFar",
       "seconds": 21,
       "title": "Rest your eyes"
     },
@@ -39,6 +44,7 @@
       "area": "neck",
       "id": "chin_tuck",
       "on": true,
+      "pose": "tuckIn",
       "seconds": 45,
       "title": "Chin tuck"
     },
@@ -46,6 +52,7 @@
       "area": "back",
       "id": "seated_twist",
       "on": true,
+      "pose": "twistLeft",
       "seconds": 36,
       "title": "Seated twist"
     },
@@ -53,6 +60,7 @@
       "area": "neck",
       "id": "upper_trap",
       "on": true,
+      "pose": "trapLeft",
       "seconds": 46,
       "title": "Neck stretch with hand"
     },
@@ -60,6 +68,7 @@
       "area": "chest",
       "id": "doorway",
       "on": false,
+      "pose": "doorLean",
       "seconds": 40,
       "title": "Doorway stretch"
     },
@@ -67,6 +76,7 @@
       "area": "walk",
       "id": "walk",
       "on": true,
+      "pose": "walk",
       "seconds": 120,
       "title": "Walkaround"
     }
@@ -87,6 +97,7 @@
       "startDelaySec": 20
     },
     "corner": "bottomRight",
+    "exerciseOrder": [],
     "exercises": {},
     "idleResetMin": 5,
     "intervalMin": 30,

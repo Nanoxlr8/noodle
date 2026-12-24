@@ -387,13 +387,14 @@ impl Engine {
             start_with_windows: world.starts_with_windows(),
             first_run: self.first_run,
             exercises: self
-                .library
-                .exercises
-                .iter()
+                .settings
+                .in_order(&self.library)
+                .into_iter()
                 .map(|e| ExerciseRow {
                     id: e.id.clone(),
                     title: e.title.get(look.lang).to_string(),
                     area: e.area,
+                    pose: e.main_pose().to_string(),
                     seconds: seconds(e.total_ms()),
                     on: self.settings.is_on(e),
                 })

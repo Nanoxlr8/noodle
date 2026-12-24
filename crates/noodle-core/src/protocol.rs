@@ -188,6 +188,8 @@ pub struct ExerciseRow {
     pub id: String,
     pub title: String,
     pub area: Area,
+    /// The pose to picture it with.
+    pub pose: String,
     pub seconds: u32,
     pub on: bool,
 }
