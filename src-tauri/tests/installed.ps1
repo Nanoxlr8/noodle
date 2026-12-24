@@ -256,13 +256,15 @@ try {
   # The tray. A menu that stays open does not count as a hang.
   $first = (Get-Noodle).Id
   $tray = { $element::RootElement.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.ClassName -in 'Shell_TrayWnd', 'TopLevelWindowForOverflowXamlIsland' } }
-  function Open-Tray {
-    Invoke-Click 'Show Hidden Icons' $tray
-    Start-Sleep 2
-    $icon = & $tray | ForEach-Object { $_.FindAll('Descendants', (New-Condition $element::ControlTypeProperty $kinds::Button)) } |
+  function Get-Icon {
+    & $tray | ForEach-Object { $_.FindAll('Descendants', (New-Condition $element::ControlTypeProperty $kinds::Button)) } |
       Where-Object { $_.Current.Name -like 'Noodle*Next break*' } | Select-Object -First 1
-    Assert ($null -ne $icon) 'the tray icon says when the next break is'
-    $box = $icon.Current.BoundingRectangle
+  }
+  function Open-Tray {
+    if (!(Get-Icon)) { Invoke-Click 'Show Hidden Icons' $tray }
+    Wait-For 'the tray icon, which says when the next break is' 10 { Get-Icon }
+    Start-Sleep 1
+    $box = (Get-Icon).Current.BoundingRectangle
     [Desktop]::Click($box.X + $box.Width / 2, $box.Y + $box.Height / 2)
     Start-Sleep 1
   }
