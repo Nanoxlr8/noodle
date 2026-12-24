@@ -26,6 +26,8 @@ public static class Desktop {
   [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string name, string title);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr length, System.Text.StringBuilder text);
   [DllImport("ntdll.dll")] public static extern int NtSuspendProcess(IntPtr process);
 
   static void Send(params Input[] inputs) {
@@ -46,6 +48,12 @@ public static class Desktop {
       Send(down, up);
       System.Threading.Thread.Sleep(20);
     }
+  }
+  // What is written in a Notepad window.
+  public static string Read(IntPtr notepad) {
+    var text = new System.Text.StringBuilder(500);
+    SendMessage(FindWindowEx(notepad, IntPtr.Zero, "Edit", null), 0x000D, (IntPtr)text.Capacity, text);
+    return text.ToString();
   }
   public static int Foreground() { uint process; GetWindowThreadProcessId(GetForegroundWindow(), out process); return (int)process; }
 }
@@ -114,18 +122,14 @@ function New-Condition($property, $value) { New-Object System.Windows.Automation
 # The visible windows of Noodle: the card is a tool window without a title bar button, Settings has one.
 function Get-Windows { @($element::RootElement.FindAll('Children', (New-Condition $element::ProcessIdProperty (Get-Noodle).Id))) }
 
-function Find-In($parent, [string]$name) {
-  $parent.FindFirst('Descendants', (New-Condition $element::NameProperty $name))
-}
-
-# Presses something with the real mouse, wherever its name says it is.
+# Presses a button or menu item with the real mouse, wherever its name says it is.
 function Invoke-Click([string]$name, [scriptblock]$where = { Get-Windows }) {
   $script:found = $null
   Wait-For "`"$name`" is there" 20 {
-    foreach ($parent in & $where) {
-      $script:found = Find-In $parent $name
-      if ($script:found -and !$script:found.Current.BoundingRectangle.IsEmpty) { return $true }
-    }
+    $script:found = & $where | ForEach-Object { $_.FindAll('Descendants', (New-Condition $element::NameProperty $name)) } |
+      Where-Object { $_.Current.ControlType -in $kinds::Button, $kinds::MenuItem -and $_.Current.BoundingRectangle.Width -gt 0 -and !$_.Current.IsOffscreen } |
+      Select-Object -First 1
+    $null -ne $script:found
   }
   $box = $script:found.Current.BoundingRectangle
   [Desktop]::Click($box.X + $box.Width / 2, $box.Y + $box.Height / 2)
@@ -189,11 +193,8 @@ try {
   Wait-For 'Notepad is open' 30 { Get-Process notepad -ErrorAction Ignore | Where-Object MainWindowHandle -ne 0 }
   Start-Sleep 3
   $notepad = Get-Process notepad | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1
-  $paper = $element::FromHandle($notepad.MainWindowHandle)
-  $page = $paper.FindFirst('Descendants', (New-Object System.Windows.Automation.OrCondition @(
-    (New-Condition $element::ControlTypeProperty $kinds::Document), (New-Condition $element::ControlTypeProperty $kinds::Edit))))
-  $box = $page.Current.BoundingRectangle
-  [Desktop]::Click($box.X + 60, $box.Y + 40)
+  $box = $element::FromHandle($notepad.MainWindowHandle).Current.BoundingRectangle
+  [Desktop]::Click($box.X + 200, $box.Y + 150)
   [Desktop]::Type('before ')
   Show-Card
   Wait-For 'the card is there' 30 { Get-Windows }
@@ -219,11 +220,9 @@ try {
   Send-Picture 'paused' (Get-Picture $cardArea)
   Invoke-Click 'Resume'
   Wait-For 'it goes on' 5 { (Get-State) -eq 'running' }
-  Assert ([Desktop]::Foreground() -eq $notepad.Id) 'Notepad has kept the focus'
-  $pattern = $null
-  $typed = if ($page.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern, [ref]$pattern)) { $pattern.DocumentRange.GetText(-1) }
-    else { $page.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value }
-  Assert ($typed.Trim() -eq 'before during after') "no letter was lost: `"$($typed.Trim())`""
+  Assert ([Desktop]::Foreground() -eq $notepad.Id) 'Notepad has kept the focus through all clicks'
+  $typed = [Desktop]::Read($notepad.MainWindowHandle)
+  Assert ($typed -eq 'before during after') "no letter was lost: `"$($typed)`""
   Write-Host "with a card open: $(((Get-Browser | ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction Ignore } | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB).ToString('0')) MB private in WebView2"
   Start-Sleep 1
   Invoke-Click 'Close'

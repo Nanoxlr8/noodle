@@ -20,6 +20,8 @@ Coming from version 1: your settings, history and own exercises are brought over
 
 Noodle starts with Windows; you can switch that off in Settings. While it is on, Windows checks every five minutes that Noodle still runs and starts it again if something ended it. **Quit** in the tray menu is respected until you next sign in or start Noodle yourself. `noodle.log` says when and why it started and ended.
 
+Uninstall it like any other program in Windows Settings. Your settings and history stay unless you tick **Delete the application data**.
+
 ## Use
 
 Click the tray icon for the menu: what Noodle is waiting for, **Take a break now**, pause for an hour or until tomorrow, and **Settings**. Starting Noodle a second time also opens Settings.
@@ -82,4 +84,5 @@ npm test                       # mascot and pages (needs: npx playwright install
 npm run screenshots            # the pictures in this file (needs ffmpeg)
 npm run build                  # the installer, on Windows
 cargo test -p noodle --release --test smoke -- --nocapture   # drives the real program, on Windows
+src-tauri/tests/installed.ps1 <setup.exe>   # installs, uses and uninstalls it; for a test machine only
 ```
