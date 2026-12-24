@@ -22,6 +22,7 @@ public static class Desktop {
   [StructLayout(LayoutKind.Sequential)] struct Key { public ushort Code, Scan; public uint Flags, Time; public IntPtr Extra; }
   [StructLayout(LayoutKind.Explicit)] struct Either { [FieldOffset(0)] public Mouse Mouse; [FieldOffset(0)] public Key Key; }
   [StructLayout(LayoutKind.Sequential)] struct Input { public uint Type; public Either Is; }
+  [StructLayout(LayoutKind.Sequential)] struct Edges { public int Left, Top, Right, Bottom; }
   [DllImport("user32.dll")] static extern uint SendInput(uint count, Input[] inputs, int size);
   [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -31,7 +32,7 @@ public static class Desktop {
   [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr wparam, IntPtr lparam);
   [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr menu);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetMenuString(IntPtr menu, uint item, System.Text.StringBuilder text, int length, uint flags);
-  [DllImport("user32.dll")] static extern bool GetMenuItemRect(IntPtr window, IntPtr menu, uint item, out System.Drawing.Rectangle edges);
+  [DllImport("user32.dll")] static extern bool GetMenuItemRect(IntPtr window, IntPtr menu, uint item, out Edges edges);
   [DllImport("ntdll.dll")] public static extern int NtSuspendProcess(IntPtr process);
 
   static void Send(params Input[] inputs) {
@@ -59,9 +60,9 @@ public static class Desktop {
     for (uint i = 0; i < GetMenuItemCount(menu); i++) {
       var text = new System.Text.StringBuilder(100);
       GetMenuString(menu, i, text, text.Capacity, 0x400);
-      System.Drawing.Rectangle edges; // Windows writes right and bottom where this has width and height.
+      Edges edges;
       if (text.ToString() == entry && GetMenuItemRect(IntPtr.Zero, menu, i, out edges)) {
-        Click((edges.X + edges.Width) / 2, (edges.Y + edges.Height) / 2);
+        Click((edges.Left + edges.Right) / 2, (edges.Top + edges.Bottom) / 2);
         return;
       }
     }
@@ -75,7 +76,7 @@ public static class Desktop {
   }
   public static int Foreground() { uint process; GetWindowThreadProcessId(GetForegroundWindow(), out process); return (int)process; }
 }
-'@ -ReferencedAssemblies System.Drawing.Primitives, System.Threading.Thread, System.Runtime, System.Runtime.InteropServices
+'@
 
 function Wait-For([string]$what, [int]$seconds, [scriptblock]$check) {
   $watch = [Diagnostics.Stopwatch]::StartNew()
