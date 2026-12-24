@@ -119,8 +119,11 @@ $kinds = [System.Windows.Automation.ControlType]
 
 function New-Condition($property, $value) { New-Object System.Windows.Automation.PropertyCondition $property, $value }
 
-# The visible windows of Noodle: the card is a tool window without a title bar button, Settings has one.
-function Get-Windows { @($element::RootElement.FindAll('Children', (New-Condition $element::ProcessIdProperty (Get-Noodle).Id))) }
+# The card and Settings. Noodle's other windows are helpers without a title.
+function Get-Windows {
+  $element::RootElement.FindAll('Children', (New-Condition $element::ProcessIdProperty (Get-Noodle).Id)) |
+    Where-Object { $_.Current.Name -eq 'Noodle' -and $_.Current.BoundingRectangle.Width -gt 0 }
+}
 
 # Presses a button or menu item with the real mouse, wherever its name says it is.
 function Invoke-Click([string]$name, [scriptblock]$where = { Get-Windows }) {
@@ -185,7 +188,7 @@ try {
   Wait-For 'Settings opens' 60 { Get-Windows }
   Start-Sleep 5
   Send-Shot 'first-start'
-  (Get-Windows)[0].GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
+  @(Get-Windows)[0].GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
   Wait-For 'WebView2 is gone after Settings' 20 { !(Get-Browser) }
 
   # A card appears while someone types in Notepad.
@@ -201,7 +204,7 @@ try {
   [Desktop]::Type('during ')
   Start-Sleep 2
   Send-Shot 'reminder'
-  $box = (Get-Windows)[0].Current.BoundingRectangle
+  $box = @(Get-Windows)[0].Current.BoundingRectangle
   $right = $screen.Right - $box.Right; $bottom = $screen.Bottom - $box.Bottom
   Assert ($right -in 0..34 -and $bottom -in 0..34) "the card is in the bottom right corner ($right and $bottom px from the edges)"
   Invoke-Click 'Start'
@@ -255,7 +258,7 @@ try {
   # Only one at a time.
   Start-Process $exe
   Start-Sleep 3
-  Assert (@(Get-Noodle).Count -eq 1 -and (Get-Noodle).Id -eq $first -and (Get-Windows).Count -eq 1) 'a second start shows the Noodle that runs'
+  Assert (@(Get-Noodle).Count -eq 1 -and (Get-Noodle).Id -eq $first -and @(Get-Windows).Count -eq 1) 'a second start shows the Noodle that runs'
 
   # Ended from outside, it comes back without help.
   Stop-Process -Id $first -Force
