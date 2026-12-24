@@ -1,0 +1,264 @@
+{
+  "corner": "bottomRight",
+  "kind": "stretch",
+  "look": {
+    "dir": "ltr",
+    "lang": "en",
+    "mascot": "toni",
+    "theme": "light"
+  },
+  "now": 1875800,
+  "rev": 5,
+  "sessionId": 2,
+  "size": {
+    "height": 216,
+    "width": 408
+  },
+  "sound": true,
+  "state": "running",
+  "step": {
+    "area": "back",
+    "elapsedMs": 0,
+    "help": "Hands behind your head, elbows forward.",
+    "howTo": [
+      "Sit with your upper back at the top of the chair.",
+      "Lace your hands behind your head.",
+      "Gently arch over the chair, then come back up.",
+      "Do 10, breathing out as you arch."
+    ],
+    "id": "thoracic",
+    "index": 2,
+    "phases": [
+      {
+        "chime": null,
+        "cue": "Hands behind your head",
+        "holdMs": 3000,
+        "moveMs": 1200,
+        "pose": "seatStart",
+        "rep": 0,
+        "reps": 0
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 1,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 1,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 2,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 2,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 3,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 3,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 4,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 4,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 5,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 5,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 6,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 6,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 7,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 7,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 8,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 8,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 9,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 9,
+        "reps": 10
+      },
+      {
+        "chime": null,
+        "cue": "Arch back, exhale",
+        "holdMs": 800,
+        "moveMs": 1600,
+        "pose": "seatArch",
+        "rep": 10,
+        "reps": 10
+      },
+      {
+        "chime": "end",
+        "cue": "Come up, inhale",
+        "holdMs": 400,
+        "moveMs": 1600,
+        "pose": "seatStart",
+        "rep": 10,
+        "reps": 10
+      }
+    ],
+    "ticking": true,
+    "title": "Upper back arch",
+    "totalMs": 48200
+  },
+  "stepId": 3,
+  "steps": [
+    {
+      "area": "neck",
+      "id": "neck_side",
+      "mark": "done",
+      "seconds": 47,
+      "title": "Neck side stretch"
+    },
+    {
+      "area": "shoulders",
+      "id": "shoulder_rolls",
+      "mark": "done",
+      "seconds": 26,
+      "title": "Shoulder rolls"
+    },
+    {
+      "area": "back",
+      "id": "thoracic",
+      "mark": "todo",
+      "seconds": 48,
+      "title": "Upper back arch"
+    },
+    {
+      "area": "wrists",
+      "id": "wrist",
+      "mark": "todo",
+      "seconds": 35,
+      "title": "Wrist stretch"
+    },
+    {
+      "area": "eyes",
+      "id": "eyes",
+      "mark": "todo",
+      "seconds": 21,
+      "title": "Rest your eyes"
+    }
+  ]
+}

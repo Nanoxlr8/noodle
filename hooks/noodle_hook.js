@@ -1,17 +1,21 @@
-// Usage: node noodle_hook.js start|stop  -- never throws, never prints, always exits 0.
-try {
-  const http = require('http');
-  const kind = process.argv[2] === 'stop' ? 'stop' : 'start';
-  process.on('uncaughtException', () => process.exit(0));
-  try { process.stdin.on('data', () => {}); process.stdin.on('error', () => {}); process.stdin.resume(); } catch (e) {}
-  const hard = setTimeout(() => process.exit(0), 450);
-  hard.unref && hard.unref();
-  const req = http.request({ host: '127.0.0.1', port: 47321, path: '/' + kind, method: 'POST', timeout: 300 }, (res) => {
-    res.on('data', () => {});
-    res.on('end', () => process.exit(0));
-    res.on('error', () => process.exit(0));
-  });
-  req.on('timeout', () => { req.destroy(); process.exit(0); });
-  req.on('error', () => process.exit(0));
-  req.end();
-} catch (e) { process.exit(0); }
+// Usage: node noodle_hook.js start|stop
+// Tells Noodle that Claude started or finished working. Never prints, never fails, always ends within half a second.
+const { readFileSync } = require('fs');
+const { request } = require('http');
+const { join } = require('path');
+
+const quit = () => process.exit(0);
+process.on('uncaughtException', quit);
+setTimeout(quit, 450);
+
+// The port can be changed in Noodle's settings.
+function port() {
+  try {
+    return JSON.parse(readFileSync(join(process.env.APPDATA, 'noodle', 'settings.json'), 'utf8')).api.port || 47321;
+  } catch {
+    return 47321;
+  }
+}
+
+const path = process.argv[2] === 'stop' ? '/stop' : '/start';
+request({ host: '127.0.0.1', port: port(), path, method: 'POST' }, answer => answer.resume().on('end', quit)).on('error', quit).end();

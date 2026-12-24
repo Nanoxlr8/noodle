@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noodle</title>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<div id="stage"><canvas id="mascot" aria-hidden="true"></canvas></div>
+<main>
+  <button id="stop" class="round bare"></button>
+  <section id="nudge" hidden>
+    <h1 id="ask"></h1>
+    <p id="ask-about"></p>
+    <div id="ask-actions" class="actions"></div>
+    <div id="snooze-options" class="actions" role="group" hidden></div>
+  </section>
+  <section id="exercise" hidden>
+    <div id="now">
+      <p id="place"></p>
+      <h1 id="cue" aria-live="polite"></h1>
+      <p id="help"></p>
+    </div>
+    <ol id="how-to" tabindex="-1" hidden></ol>
+    <div id="controls">
+      <div id="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle id="arc" cx="24" cy="24" r="21" pathLength="1"/></svg><output id="left" aria-live="off"></output></div>
+      <div id="buttons"></div>
+    </div>
+  </section>
+  <section id="finish" hidden>
+    <h1 id="praise"></h1>
+    <p id="summary"></p>
+    <div id="badges"></div>
+  </section>
+  <div id="routine" aria-hidden="true"></div>
+</main>
+<script type="module" src="card.js"></script>
+</body>
+</html>

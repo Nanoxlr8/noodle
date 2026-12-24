@@ -1,15 +1,14 @@
 {
   "name": "noodle",
-  "version": "1.1.1",
-  "description": "Noodle - a floating stretch-break companion for Windows",
-  "main": "main.js",
+  "private": true,
   "scripts": {
-    "start": "electron .",
-    "screenshots": "electron . --screenshot",
-    "test": "electron ./tests",
-    "motion-shots": "electron tests/motion-shots.js"
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "sheets": "node tests/mascot/contact-sheet.mjs",
+    "screenshots": "node tests/ui/screenshots.mjs",
+    "build": "tauri build"
   },
   "devDependencies": {
-    "electron": "44.7.2"
+    "@tauri-apps/cli": "2.13.1",
+    "playwright": "1.63.0"
   }
 }

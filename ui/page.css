@@ -1,0 +1,43 @@
+/* Colours, type and controls shared by the card and Settings. */
+:root {
+  --bg: #FFFDFA; --panel: #FFFFFF; --side: #F9F3EA; --ink: #241B16; --quiet: #75675C; --chip: #F4EDE4; --chip-strong: #EADFD2; --line: #EFE6DA;
+  --accent: #D9482F; --accent-strong: #C93F27; --on-accent: #FFFFFF; --track: #EFE5D9; --good: #3E7F4A;
+  --stage-neck: #FBE6CC; --stage-shoulders: #F8E0DA; --stage-chest: #E1EAF5; --stage-wrists: #E1EAF5;
+  --stage-back: #E9E1F5; --stage-eyes: #DCEFEA; --stage-walk: #F8EDC6; --stage-body: #F6ECDF;
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --bg: #211C1A; --panel: #2A2421; --side: #1B1715; --ink: #F7EFE7; --quiet: #B3A599; --chip: #352D29; --chip-strong: #463C36; --line: #372F2A;
+  --accent: #FF7A5E; --accent-strong: #FF7A5E; --on-accent: #2A130C; --track: #40362F; --good: #8CC795;
+  --stage-neck: #4B3A2B; --stage-shoulders: #4C3432; --stage-chest: #2F3D50; --stage-wrists: #2F3D50;
+  --stage-back: #3B3450; --stage-eyes: #2B4542; --stage-walk: #474026; --stage-body: #3D332C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 13.5px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-font-smoothing: antialiased; }
+[lang=ar] body { font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.012em; }
+[lang=ar] :is(h1, h2, h3) { font-family: "Segoe UI", system-ui, sans-serif; letter-spacing: 0; }
+[hidden] { display: none !important; }
+canvas { display: block; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon.solid { fill: currentColor; }
+[dir=rtl] .icon.flip { transform: scaleX(-1); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 15px; border-radius: 17px; background: var(--chip); font-weight: 600; font-size: 13px; white-space: nowrap; transition: background-color .15s, transform .15s; }
+.button:hover { background: var(--chip-strong); }
+.button:active, .round:active { transform: scale(.96); }
+.button.primary { background: var(--accent-strong); color: var(--on-accent); padding: 0 20px; }
+.button.primary:hover { background: color-mix(in srgb, var(--accent-strong) 90%, var(--ink)); }
+.round { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--chip); transition: background-color .15s, transform .15s; }
+.round:hover, .round[aria-expanded=true] { background: var(--chip-strong); }
+.round.bare { background: none; width: 30px; height: 30px; color: var(--quiet); }
+.round.bare:hover { background: var(--chip); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
+@media (forced-colors: active) { .button, .round { border: 1px solid ButtonText; } }

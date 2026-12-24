@@ -1,0 +1,65 @@
+{
+  "corner": "bottomRight",
+  "kind": "stretch",
+  "look": {
+    "dir": "ltr",
+    "lang": "en",
+    "mascot": "toni",
+    "theme": "light"
+  },
+  "now": 1801000,
+  "rev": 2,
+  "routineSec": 178,
+  "screenMin": 30,
+  "sessionId": 2,
+  "size": {
+    "height": 104,
+    "width": 408
+  },
+  "snoozeMin": 10,
+  "snoozeOptions": [
+    5,
+    10,
+    30
+  ],
+  "sound": true,
+  "state": "nudge",
+  "stepId": 0,
+  "steps": [
+    {
+      "area": "neck",
+      "id": "neck_side",
+      "mark": "todo",
+      "seconds": 47,
+      "title": "Neck side stretch"
+    },
+    {
+      "area": "shoulders",
+      "id": "shoulder_rolls",
+      "mark": "todo",
+      "seconds": 26,
+      "title": "Shoulder rolls"
+    },
+    {
+      "area": "back",
+      "id": "thoracic",
+      "mark": "todo",
+      "seconds": 48,
+      "title": "Upper back arch"
+    },
+    {
+      "area": "wrists",
+      "id": "wrist",
+      "mark": "todo",
+      "seconds": 35,
+      "title": "Wrist stretch"
+    },
+    {
+      "area": "eyes",
+      "id": "eyes",
+      "mark": "todo",
+      "seconds": 21,
+      "title": "Rest your eyes"
+    }
+  ]
+}
