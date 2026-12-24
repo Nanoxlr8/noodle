@@ -28,6 +28,10 @@ public static class Desktop {
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string name, string title);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr length, System.Text.StringBuilder text);
+  [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr wparam, IntPtr lparam);
+  [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr menu);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetMenuString(IntPtr menu, uint item, System.Text.StringBuilder text, int length, uint flags);
+  [DllImport("user32.dll")] static extern bool GetMenuItemRect(IntPtr window, IntPtr menu, uint item, out System.Drawing.Rectangle edges);
   [DllImport("ntdll.dll")] public static extern int NtSuspendProcess(IntPtr process);
 
   static void Send(params Input[] inputs) {
@@ -49,6 +53,20 @@ public static class Desktop {
       System.Threading.Thread.Sleep(20);
     }
   }
+  // Clicks an entry of the menu that is open.
+  public static void Choose(string entry) {
+    IntPtr menu = SendMessage(FindWindowEx(IntPtr.Zero, IntPtr.Zero, "#32768", null), 0x01E1, IntPtr.Zero, IntPtr.Zero);
+    for (uint i = 0; i < GetMenuItemCount(menu); i++) {
+      var text = new System.Text.StringBuilder(100);
+      GetMenuString(menu, i, text, text.Capacity, 0x400);
+      System.Drawing.Rectangle edges; // Windows writes right and bottom where this has width and height.
+      if (text.ToString() == entry && GetMenuItemRect(IntPtr.Zero, menu, i, out edges)) {
+        Click((edges.X + edges.Width) / 2, (edges.Y + edges.Height) / 2);
+        return;
+      }
+    }
+    throw new Exception("the menu has no entry " + entry);
+  }
   // What is written in a Notepad window.
   public static string Read(IntPtr notepad) {
     var text = new System.Text.StringBuilder(500);
@@ -57,7 +75,7 @@ public static class Desktop {
   }
   public static int Foreground() { uint process; GetWindowThreadProcessId(GetForegroundWindow(), out process); return (int)process; }
 }
-'@
+'@ -ReferencedAssemblies System.Drawing.Primitives, System.Threading.Thread, System.Runtime, System.Runtime.InteropServices
 
 function Wait-For([string]$what, [int]$seconds, [scriptblock]$check) {
   $watch = [Diagnostics.Stopwatch]::StartNew()
@@ -125,12 +143,12 @@ function Get-Windows {
     Where-Object { $_.Current.Name -eq 'Noodle' -and $_.Current.BoundingRectangle.Width -gt 0 }
 }
 
-# Presses a button or menu item with the real mouse, wherever its name says it is.
+# Presses a button with the real mouse, wherever its name says it is.
 function Invoke-Click([string]$name, [scriptblock]$where = { Get-Windows }) {
   $script:found = $null
   Wait-For "`"$name`" is there" 20 {
     $script:found = & $where | ForEach-Object { $_.FindAll('Descendants', (New-Condition $element::NameProperty $name)) } |
-      Where-Object { $_.Current.ControlType -in $kinds::Button, $kinds::MenuItem -and $_.Current.BoundingRectangle.Width -gt 0 -and !$_.Current.IsOffscreen } |
+      Where-Object { $_.Current.ControlType -eq $kinds::Button -and $_.Current.BoundingRectangle.Width -gt 0 -and !$_.Current.IsOffscreen } |
       Select-Object -First 1
     $null -ne $script:found
   }
@@ -237,7 +255,6 @@ try {
   # The tray. A menu that stays open does not count as a hang.
   $first = (Get-Noodle).Id
   $tray = { $element::RootElement.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.ClassName -in 'Shell_TrayWnd', 'TopLevelWindowForOverflowXamlIsland' } }
-  $menu = { $element::RootElement.FindAll('Children', (New-Condition $element::ClassNameProperty '#32768')) }
   function Open-Tray {
     Invoke-Click 'Show Hidden Icons' $tray
     Start-Sleep 2
@@ -252,7 +269,7 @@ try {
   Send-Shot 'tray'
   Invoke-Check
   Assert ((Get-Noodle).Id -eq $first) 'the check leaves a healthy Noodle alone, even with its menu open'
-  Invoke-Click ('Settings' + [char]0x2026) $menu
+  [Desktop]::Choose('Settings' + [char]0x2026)
   Wait-For 'Settings opens from the tray' 20 { Get-Windows }
 
   # Only one at a time.
@@ -280,7 +297,7 @@ try {
 
   # Quit means quit.
   Open-Tray
-  Invoke-Click 'Quit Noodle' $menu
+  [Desktop]::Choose('Quit Noodle')
   Wait-For 'it quits' 10 { !(Get-Noodle) }
   Invoke-Check
   Start-Sleep 5
